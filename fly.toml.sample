@@ -1,0 +1,14 @@
+app = "vetcura-demo" # schimbă numele aplicației după preferință
+
+[build]
+  image = "dockerfile"
+
+[[services]]
+  internal_port = 80
+  protocol = "tcp"
+  [services.concurrency]
+    hard_limit = 25
+    soft_limit = 20
+  [[services.ports]]
+    handlers = ["http"]
+    port = 80

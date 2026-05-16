@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="VetCura Medical — Clinica veterinară pentru îngrijirea sănătății companionilor tăi." />
+    <title>VetCura Medical</title>
+
+    <script>
+      // Tailwind CDN config: extend a medical color palette
+      tailwind_config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#0ea5a4',
+              accent: '#0369a1',
+              charcoal: '#1f2937',
+              mint: '#dff6f2'
+            }
+          }
+        }
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      /* Small utility to ensure touch targets meet 48px minimum */
+      .touch-48 { min-height: 48px; }
+    </style>
+  </head>
+  <body class="antialiased text-charcoal bg-white">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+      <!-- Top bar with hours and phone -->
+      <div class="bg-[#f1f8f6] border-b border-gray-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-xs text-gray-700 flex items-center justify-between py-2">
+          <div class="flex items-center gap-4">
+            <span class="font-medium">Program:</span>
+            <span>L-V: 09:00 - 18:00 · S: 09:00 - 12:00 · D: Închis</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89-5.26a2 2 0 012.22 0L21 8M5 19h14a2 2 0 002-2V8" />
+            </svg>
+            <a href="tel:+40722123456" class="text-accent font-semibold">+40 722 123 456</a>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <a href="#home" class="flex items-center gap-3" aria-label="Pagina principală VetCura Medical">
+            <img src="logovet.png" alt="Logo VetCura" width="44" height="44" class="rounded-md bg-mint p-1" />
+            <span class="font-semibold text-lg leading-none text-charcoal">VetCura Medical</span>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-charcoal">
+            <a href="#services" class="hover:text-accent">Servicii</a>
+            <a href="#contact" class="hover:text-accent">Contact</a>
+            <a href="#about" class="hover:text-accent">Despre noi</a>
+          </nav>
+
+          <div class="md:hidden">
+            <button id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" class="p-2 rounded-md touch-48 focus:outline-none focus:ring-2 focus:ring-primary">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-charcoal">
+                <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="md:hidden hidden border-t border-gray-100">
+        <div class="px-4 py-3 flex flex-col gap-2">
+          <a href="#services" class="py-3 px-2 rounded touch-48 hover:bg-gray-50">Servicii</a>
+          <a href="#contact" class="py-3 px-2 rounded touch-48 hover:bg-gray-50">Contact</a>
+          <a href="#about" class="py-3 px-2 rounded touch-48 hover:bg-gray-50">Despre noi</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="home" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Hero -->
+      <section class="relative pt-6 pb-12 md:pt-12 md:pb-24">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#e6f7f4] to-white"></div>
+        <div class="relative max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div class="py-8 md:py-16">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-charcoal leading-tight">Bine ați venit la VetCura Medical — Cabinet veterinar în București</h1>
+            <p class="mt-4 text-base sm:text-lg text-gray-700">Oferim servicii complete: consultații preventive, diagnostic de laborator, chirurgii și asistență pentru urgențe. Echipa noastră lucrează cu grijă pentru fiecare pacient.</p>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#contact" class="inline-flex items-center justify-center px-5 py-3 touch-48 rounded-md bg-primary text-white font-medium shadow-sm hover:bg-accent focus:outline-none focus:ring-2 focus:ring-accent">Programează acum</a>
+              <a href="#services" class="inline-flex items-center justify-center px-5 py-3 touch-48 rounded-md border border-gray-200 text-charcoal hover:bg-gray-50">Servicii</a>
+            </div>
+
+            <div class="mt-6 text-sm text-gray-700">
+              <p><strong>Telefon:</strong> <a href="tel:+40722123456" class="text-accent">+40 722 123 456</a></p>
+              <p class="mt-1"><strong>Adresă:</strong> Str. Veterinarilor 12, București</p>
+            </div>
+          </div>
+
+          <div class="order-first md:order-last flex items-center justify-center">
+            <div class="w-full max-w-md rounded-xl overflow-hidden shadow-md">
+              <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Veterinar cu animal" class="w-full h-64 object-cover" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="services" class="py-8 md:py-12">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-charcoal">Servicii</h2>
+        <p class="mt-2 text-sm text-gray-700">Tratamente adaptate pentru câini, pisici și animale exotice, susținute de echipamente moderne.</p>
+
+        <ul class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="bg-white border rounded-lg p-4 shadow-sm">
+            <div class="flex items-start gap-3">
+              <div class="flex-none rounded-md bg-mint p-3">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 8v6" stroke="#0369a1" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M4 8v6" stroke="#0ea5a4" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M12 4v16" stroke="#0369a1" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-charcoal">Consultații preventive</h3>
+                <p class="mt-1 text-xs text-gray-600">Examene de rutină și programe de prevenție personalizate.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="bg-white border rounded-lg p-4 shadow-sm">
+            <div class="flex items-start gap-3">
+              <div class="flex-none rounded-md bg-mint p-3">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2c4.418 0 8 3.582 8 8 0 6-8 12-8 12s-8-6-8-12c0-4.418 3.582-8 8-8z" stroke="#0369a1" stroke-width="1.2" fill="#dff6f2"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-charcoal">Diagnostic & Laborator</h3>
+                <p class="mt-1 text-xs text-gray-600">Analize de laborator și imagistică pentru diagnostic precis.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="bg-white border rounded-lg p-4 shadow-sm">
+            <div class="flex items-start gap-3">
+              <div class="flex-none rounded-md bg-mint p-3">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 7l6 6 6-6" stroke="#0ea5a4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-charcoal">Chirurgie</h3>
+                <p class="mt-1 text-xs text-gray-600">Săli de operație moderne și protocoale de anestezie sigure.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="bg-white border rounded-lg p-4 shadow-sm">
+            <div class="flex items-start gap-3">
+              <div class="flex-none rounded-md bg-mint p-3">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2v20" stroke="#0369a1" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M8 8h8" stroke="#0ea5a4" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-charcoal">Urmărire & Urgențe</h3>
+                <p class="mt-1 text-xs text-gray-600">Evaluare rapidă și tratament pentru cazuri urgente.</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Team -->
+      <section id="team" class="py-8 md:py-12">
+        <h2 class="text-2xl font-semibold text-charcoal">Echipa noastră</h2>
+        <p class="mt-2 text-sm text-gray-700">Medici veterinari cu experiență, dedicați bunăstării animalelor.</p>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-white rounded-lg p-4 text-center shadow-sm">
+            <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Dr. Popescu" class="w-28 h-28 rounded-full mx-auto object-cover" />
+            <h3 class="mt-3 font-semibold text-sm">Dr. Popescu</h3>
+            <p class="text-xs text-gray-600">Medic veterinar</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 text-center shadow-sm">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Dr. Ionescu" class="w-28 h-28 rounded-full mx-auto object-cover" />
+            <h3 class="mt-3 font-semibold text-sm">Dr. Ionescu</h3>
+            <p class="text-xs text-gray-600">Chirurgie</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 text-center shadow-sm">
+            <img src="https://images.unsplash.com/photo-1556228720-7b1b2b9e3c9c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Dr. Marin" class="w-28 h-28 rounded-full mx-auto object-cover" />
+            <h3 class="mt-3 font-semibold text-sm">Dr. Marin</h3>
+            <p class="text-xs text-gray-600">Diagnostic</p>
+          </div>
+          <div class="bg-white rounded-lg p-4 text-center shadow-sm">
+            <img src="https://images.unsplash.com/photo-1545996124-1b0a9f4d4e7b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Dr. Tudor" class="w-28 h-28 rounded-full mx-auto object-cover" />
+            <h3 class="mt-3 font-semibold text-sm">Dr. Tudor</h3>
+            <p class="text-xs text-gray-600">Stomatologie</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section id="testimonials" class="py-8 md:py-12">
+        <h2 class="text-2xl font-semibold text-charcoal">Ce spun clienții</h2>
+        <div class="mt-4 relative">
+          <div id="testimonialsList" class="space-y-4">
+            <blockquote class="bg-white border p-4 rounded-lg shadow-sm">
+              <p class="text-sm text-gray-700">"Echipa de la VetCura ne-a salvat câinele după o urgență. Profesionalism impecabil."</p>
+              <footer class="mt-3 text-xs text-gray-500">— Ana, stăpână de metis</footer>
+            </blockquote>
+            <blockquote class="bg-white border p-4 rounded-lg shadow-sm hidden">
+              <p class="text-sm text-gray-700">"Consultațiile preventive au ajutat enorm la sănătatea pisicii noastre."</p>
+              <footer class="mt-3 text-xs text-gray-500">— Mihai, proprietar pisică</footer>
+            </blockquote>
+            <blockquote class="bg-white border p-4 rounded-lg shadow-sm hidden">
+              <p class="text-sm text-gray-700">"Recomand pentru atenția și claritatea cu care explică tratamentele."</p>
+              <footer class="mt-3 text-xs text-gray-500">— Claudia</footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="py-8 md:py-12">
+        <h2 class="text-xl sm:text-2xl font-semibold text-charcoal">Contact</h2>
+        <p class="mt-2 text-sm text-gray-600">Completează formularul de mai jos sau contactează-ne direct pentru programări.</p>
+
+        <form id="contactForm" class="mt-6 grid grid-cols-1 gap-4 max-w-2xl">
+          <label class="flex flex-col">
+            <span class="text-xs font-medium text-gray-700">Nume</span>
+            <input name="name" required type="text" class="mt-1 px-3 py-2 rounded-md border border-gray-200 focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Numele dvs." />
+          </label>
+
+          <label class="flex flex-col">
+            <span class="text-xs font-medium text-gray-700">Email</span>
+            <input name="email" required type="email" class="mt-1 px-3 py-2 rounded-md border border-gray-200 focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="nume@exemplu.com" />
+          </label>
+
+          <label class="flex flex-col">
+            <span class="text-xs font-medium text-gray-700">Mesaj</span>
+            <textarea name="message" required rows="5" class="mt-1 px-3 py-2 rounded-md border border-gray-200 focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Spune-ne despre animalul tău și motivul consultației"></textarea>
+          </label>
+
+          <div>
+            <button type="submit" class="inline-flex items-center justify-center px-5 py-3 touch-48 rounded-md bg-accent text-white font-medium shadow-sm hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-accent">Trimite mesaj</button>
+            <p id="formStatus" role="status" class="inline-block ml-4 text-sm text-gray-600"></p>
+          </div>
+        </form>
+
+        <div class="mt-6 text-sm text-gray-700">
+          <p><strong>Telefon:</strong> <a href="tel:+40722123456" class="text-accent">+40 722 123 456</a></p>
+          <p><strong>Adresa:</strong> Str. Veterinarilor 12, București</p>
+          <p class="mt-2 text-xs text-gray-500">Program: Luni - Vineri 08:00 - 20:00 · Sâmbătă 09:00 - 14:00 · Urgențe 24/7</p>
+        </div>
+      </section>
+
+      <section id="about" class="py-8 md:py-12">
+        <h2 class="text-lg font-semibold text-charcoal">Despre VetCura</h2>
+        <p class="mt-2 text-sm text-gray-600 max-w-3xl">VetCura Medical este o clinică veterinară dedicată sănătății animalelor de companie, cu echipamente moderne și o echipă de medici veterinari cu experiență. Ne concentrăm pe îngrijirea preventivă, diagnostic precis și tratamente adaptate fiecărui pacient.</p>
+      </section>
+
+    </main>
+
+    <!-- Floating WhatsApp FAB -->
+    <a id="waFab" href="https://wa.me/?text=Bună%20ziua%20de%20la%20VetCura%20Medical%20-%20Aș%20dori%20o%20programare" target="_blank" rel="noopener noreferrer" aria-label="Contactează-ne pe WhatsApp" class="fixed right-4 bottom-4 z-50">
+      <button class="touch-48 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#128C7E]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20.52 3.48A11.89 11.89 0 0012.06.5a11.8 11.8 0 00-10.5 6.08 11.79 11.79 0 001.2 11.78L.5 23.5l5.54-2.2a11.79 11.79 0 005.99 1.6h.02c6.56 0 11.98-5.3 11.98-11.86a11.9 11.9 0 00-3.51-8.46z" fill="#fff"/>
+        </svg>
+      </button>
+    </a>
+
+    <script src="script.js"></script>
+  </body>
+</html>
